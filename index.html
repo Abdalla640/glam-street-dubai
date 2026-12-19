@@ -15,7 +15,7 @@
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:8px}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--ink);color:var(--cream);padding:10px 16px;border-radius:99px}.skip:focus{left:8px}
+.skip{position:absolute;left:8px;top:-70px;transition:top .2s;z-index:200;background:var(--ink);color:var(--cream);padding:10px 16px;border-radius:99px}.skip:focus{top:8px}
 .nav{direction:ltr;position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:16px;padding:12px 20px;border-radius:999px;background:rgba(255,248,241,.85);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 14px 36px rgba(51,20,29,.14);max-width:calc(100vw - 24px)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
 .logo{width:40px;height:40px;border-radius:50%;background:var(--rose);color:var(--cream);display:grid;place-items:center;font-family:Georgia,serif;font-size:15px}
@@ -127,18 +127,58 @@ footer{background:#33141d;color:rgba(255,248,241,.6);text-align:center;padding:2
 .checkout a{padding:13px 26px;border-radius:999px;background:#f2b8c6;color:#33141d;font-weight:900;white-space:nowrap;min-height:50px;display:inline-flex;align-items:center}
 .fly{position:fixed;z-index:120;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 16px 40px rgba(51,20,29,.4)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.logo svg{width:100%;height:100%;display:block}.logo{background:none!important;border:0!important;overflow:visible}footer .flogo{display:inline-block;width:30px;height:30px;vertical-align:-9px;margin-inline-end:8px}footer .flogo svg{width:100%;height:100%;display:block}
+/* BOOKING (preferred date/time request) */
+html{scroll-padding-top:112px}img{max-width:100%}
+.waicon{width:21px;height:21px;flex:none}
+.checkout[hidden]{display:none!important}
+#summaryBox{min-width:0}
+.booking{padding:10px 24px 96px;max-width:1180px;margin:0 auto}
+.bk-card{background:#fff;border:1px solid var(--line);border-radius:32px;padding:36px;box-shadow:0 22px 54px rgba(0,0,0,.07)}
+.bk-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:34px;margin-top:8px}
+.bk-grid>*{min-width:0}.bk-card{min-width:0}
+.bk-step{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:26px 0 12px}
+.bk-step:first-child{margin-top:0}
+.bk-services{display:flex;flex-direction:column;gap:10px}
+.bk-row{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:16px;padding:13px 16px;font-weight:700}
+.bk-row .bk-price{white-space:nowrap;opacity:.75;font-weight:800}
+.bk-remove{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--line);font-size:17px;line-height:1;display:grid;place-items:center}
+.bk-empty{border:1.5px dashed var(--line);border-radius:16px;padding:18px;text-align:center;opacity:.85}
+.bk-empty a{font-weight:900;text-decoration:underline}
+.bk-dates{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;max-width:100%}
+.bk-date{flex:0 0 auto;min-width:74px;border:1.5px solid var(--line);border-radius:18px;padding:11px 8px;background:#fff;text-align:center;line-height:1.25;color:inherit;font:inherit;cursor:pointer}
+.bk-date small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.bk-date b{display:block;font-size:21px}
+.bk-date span{font-size:12px;font-weight:700;opacity:.7}
+.bk-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.bk-time{border:1.5px solid var(--line);border-radius:999px;padding:12px 8px;background:#fff;font-weight:800;min-height:50px;color:inherit;font:inherit;cursor:pointer}
+.bk-date.sel,.bk-time.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bk-date.sel small,.bk-date.sel span{opacity:.85}
+.bk-name{width:100%;padding:15px 18px;border:1.5px solid var(--line);border-radius:16px;font:inherit;background:#fff;color:inherit}
+.bk-summary{background:var(--blush);border-radius:24px;padding:24px;height:fit-content;position:sticky;top:112px}
+.bk-summary h3{font-size:19px;margin-bottom:14px}
+.bk-sum-line{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-weight:600}
+.bk-sum-line span:last-child{white-space:nowrap;font-weight:800}
+.bk-sum-total{border-top:1px solid var(--line);margin-top:10px;padding-top:14px;font-size:18px}
+.bk-when{margin-top:14px;line-height:1.65;font-weight:700}
+.bk-note{font-size:13.5px;line-height:1.6;opacity:.78;margin-top:14px}
+.bk-confirm{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;background:#25D366;color:#063d1e;font-weight:900;padding:16px 22px;border-radius:999px;min-height:56px;text-align:center}
+.bk-confirm.disabled{opacity:.45;cursor:not-allowed}
+.bk-hint{font-size:13px;text-align:center;margin-top:10px;opacity:.75;font-weight:700}
+@media(max-width:820px){.bk-grid{grid-template-columns:1fr}.bk-summary{position:static}.bk-card{padding:24px 18px;border-radius:26px}}
+@media(max-width:560px){.checkout{border-radius:26px;padding:12px 14px}.checkout a{padding:12px 16px}#summaryTotal{display:block;margin-inline-start:0!important}}
 </style></head>
 <body>
 <a class="skip" href="#shop" data-i18n="skip">Skip to services</a>
 <div class="grain" aria-hidden="true"></div>
 <header class="nav">
-  <a class="brand" href="#hero" aria-label="Glam Street"><span class="logo" aria-hidden="true">GS</span><span>GLAM STREET<small>JLT · LAKESHORE TOWER</small></span></a>
+  <a class="brand" href="#hero" aria-label="Glam Street"><span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-label="Glam Street logo"><circle cx="32" cy="32" r="27" fill="#b84a6b"/><path d="M45 25a15 15 0 1 0 3 12H34" fill="none" stroke="#fff8f1" stroke-width="5" stroke-linecap="round"/><path d="M47 8l1.8 4.7L53.5 14l-4.7 1.8L47 20.5l-1.8-4.7L40.5 14l4.7-1.3z" fill="#c9a86a"/></svg></span><span>GLAM STREET<small>JLT · LAKESHORE TOWER</small></span></a>
   <nav aria-label="Main">
     <a href="#hero" data-i18n="nav1">Treatments</a><a href="#story" data-i18n="nav2">The Salon</a><a href="#shop" data-i18n="nav3">Services</a><a href="#reviews" data-i18n="nav4">Reviews</a><a href="#visit" data-i18n="nav5">Visit</a>
   </nav>
   <span class="chip hide" id="scrollPct" aria-hidden="true">0%</span>
   <button class="chip" id="langToggle" type="button" aria-label="Switch language / تبديل اللغة">العربية</button>
-  <a class="bookpill" id="navBook" href="#" target="_blank" rel="noopener"><span data-i18n="book">Book</span><span class="bagcount" id="bagCount">0</span></a>
+  <a class="bookpill" id="navBook" href="#booking" aria-label="Book on WhatsApp"><svg class="waicon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg><span class="bagcount" id="bagCount">0</span></a>
 </header>
 <main>
 <section class="hero" id="hero" aria-label="Glam Street treatments">
@@ -187,6 +227,33 @@ footer{background:#33141d;color:rgba(255,248,241,.6);text-align:center;padding:2
   <div class="grid" id="servicesGrid"></div>
 </section>
 
+
+<section class="booking" id="booking" aria-label="Book an appointment">
+  <p class="kicker" data-i18n="bkKicker">Book an appointment</p>
+  <h2 data-i18n="bkTitle" style="font-size:clamp(32px,4.6vw,54px);line-height:1.05;margin-top:8px">Pick a preferred date &amp; time</h2>
+  <p data-i18n="bkSub" style="opacity:.72;margin:14px 0 30px;max-width:680px;line-height:1.65">Choose your services above, then a preferred date and time. This is a request — the salon confirms availability on WhatsApp before your appointment is set.</p>
+  <div class="bk-card"><div class="bk-grid">
+    <div>
+      <p class="bk-step" data-i18n="bkStep1">1 · Your services</p>
+      <div class="bk-services" id="bkServices"></div>
+      <p class="bk-step" data-i18n="bkStep2">2 · Preferred date</p>
+      <div class="bk-dates" id="bkDates" role="group" aria-label="Preferred date"></div>
+      <p class="bk-step" data-i18n="bkStep3">3 · Preferred time</p>
+      <div class="bk-times" id="bkTimes" role="group" aria-label="Preferred time"></div>
+      <p class="bk-step"><label for="bkName" data-i18n="bkStep4">4 · Your name (optional)</label></p>
+      <input class="bk-name" id="bkName" type="text" dir="auto" autocomplete="name" maxlength="60" placeholder="Your name">
+    </div>
+    <aside class="bk-summary" aria-label="Booking summary">
+      <h3 data-i18n="bkSummary">Booking summary</h3>
+      <div id="bkSumLines"></div>
+      <p class="bk-when" id="bkWhen"></p>
+      <p class="bk-note" data-i18n="bkNote">Preferred date &amp; time only — not a guaranteed slot. The salon will confirm availability, or suggest the nearest alternative, on WhatsApp.</p>
+      <a class="bk-confirm disabled" id="bkConfirm" target="_blank" rel="noopener" aria-disabled="true"><svg class="waicon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg><span data-i18n="bkConfirm">Confirm on WhatsApp</span></a>
+      <p class="bk-hint" id="bkHint" data-i18n="bkHint">Select a service, date and time to continue.</p>
+    </aside>
+  </div></div>
+</section>
+
 <section class="reviews" id="reviews">
   <div class="reviews-in">
     <p class="kicker" data-i18n="revKicker">Client reviews</p>
@@ -210,17 +277,17 @@ footer{background:#33141d;color:rgba(255,248,241,.6);text-align:center;padding:2
       <h2 data-i18n="visitTitle">Shop B103, Lakeshore Tower, Cluster Y, JLT</h2>
       <p data-i18n="visitText">Open daily 9:00–21:00 in Jumeirah Lake Towers, Dubai. Walk in or reserve ahead on WhatsApp — hair, brows, nails, makeup and more under one roof.</p>
       <p dir="ltr" style="font-weight:800;opacity:1"><a href="tel:+971588306455">WhatsApp +971 58 830 6455</a></p>
-      <a class="wabtn" id="visitWa" href="#" target="_blank" rel="noopener" data-i18n="visitBtn">Book on WhatsApp</a>
+      <a class="wabtn" id="visitWa" href="https://wa.me/971588306455" target="_blank" rel="noopener" data-i18n="visitBtn">Book on WhatsApp</a>
     </div>
     <iframe title="Glam Street, Lakeshore Tower, Cluster Y, JLT Dubai map" loading="lazy" src="https://www.google.com/maps?q=Glam+Street+Lakeshore+Tower+Cluster+Y+JLT+Dubai&output=embed"></iframe>
   </div>
 </section>
 </main>
-<footer>© <span id="year"></span> Glam Street — JLT, Dubai · <span data-i18n="foot">Prices in AED, confirmed at booking. Reviews via Fresha.</span></footer>
+<footer><span class="flogo" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-label="Glam Street logo"><circle cx="32" cy="32" r="27" fill="#b84a6b"/><path d="M45 25a15 15 0 1 0 3 12H34" fill="none" stroke="#fff8f1" stroke-width="5" stroke-linecap="round"/><path d="M47 8l1.8 4.7L53.5 14l-4.7 1.8L47 20.5l-1.8-4.7L40.5 14l4.7-1.3z" fill="#c9a86a"/></svg></span>© <span id="year"></span> Glam Street — JLT, Dubai · <span data-i18n="foot">Prices in AED, confirmed at booking. Reviews via Fresha.</span></footer>
 
-<aside class="checkout" id="checkout" aria-label="Booking summary">
+<aside class="checkout" id="checkout" aria-label="Booking summary" hidden>
   <div id="summaryBox"><strong id="summaryCount"></strong><span id="summaryTotal" style="opacity:.75;margin-inline-start:10px"></span></div>
-  <a id="checkoutWa" href="#" target="_blank" rel="noopener" data-i18n="checkout">Confirm on WhatsApp</a>
+  <a id="checkoutWa" href="#booking"><svg class="waicon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg><span data-i18n="chooseDate">Choose date &amp; time</span></a>
 </aside>
 
 <script>
@@ -257,8 +324,8 @@ const SALON_DATA={
  ]
 };
 const I18N={
- en:{skip:"Skip to services",nav1:"Treatments",nav2:"The Salon",nav3:"Services",nav4:"Reviews",nav5:"Visit",book:"Book",add:"Add to booking",shopKicker:"Price list · AED",shopTitle:"Choose your treatment, book in one tap",shopSub:"Published Fresha prices for Glam Street DMCC, JLT. Select one or more services and confirm instantly on WhatsApp — final price confirmed at booking.",revKicker:"Client reviews",revTitle:"Loved on Fresha",revRating:"4.9 / 5 from 109 Fresha reviews",revSource:"Read them on Fresha ↗",galKicker:"Inside the salon",galTitle:"Brick, bulbs & blow-dries",visitKicker:"Visit",visitTitle:"Shop B103, Lakeshore Tower, Cluster Y, JLT",visitText:"Open daily 9:00–21:00 in Jumeirah Lake Towers, Dubai. Walk in or reserve ahead on WhatsApp — hair, brows, nails, makeup and more under one roof.",visitBtn:"Book on WhatsApp",foot:"Prices in AED, confirmed at booking. Reviews via Fresha.",checkout:"Confirm on WhatsApp",selected:"selected",addBtn:"Add to booking",added:"Added ✓",total:"Total",from:"from",hello:"Hello Glam Street, I would like to book:",enquiry:"Hello Glam Street, I would like to ask about appointments.",meta:"JLT, Dubai · Daily 9:00–21:00 · ★ 4.9 Fresha"},
- ar:{skip:"تخطي إلى الخدمات",nav1:"العلاجات",nav2:"الصالون",nav3:"الخدمات",nav4:"التقييمات",nav5:"الزيارة",book:"احجزي",add:"أضيفي للحجز",shopKicker:"قائمة الأسعار · درهم",shopTitle:"اختاري علاجك واحجزي بضغطة",shopSub:"أسعار فريشا المعلنة لجلام ستريت، أبراج بحيرات الجميرا. اختاري خدمة أو أكثر وأكدي فورًا عبر واتساب، والسعر النهائي يؤكد عند الحجز.",revKicker:"تقييمات العميلات",revTitle:"محبوب على فريشا",revRating:"4.9 / 5 من 109 تقييمات على فريشا",revSource:"اقرئيها على فريشا ↗",galKicker:"داخل الصالون",galTitle:"طوب وإضاءة وسشوار",visitKicker:"الزيارة",visitTitle:"محل B103، برج ليك شور، كلاستر Y، أبراج بحيرات الجميرا",visitText:"مفتوح يوميًا 9:00–21:00 في أبراج بحيرات الجميرا، دبي. تعالي مباشرة أو احجزي مسبقًا عبر واتساب — شعر وحواجب وأظافر ومكياج تحت سقف واحد.",visitBtn:"احجزي عبر واتساب",foot:"الأسعار بالدرهم وتؤكد عند الحجز. التقييمات عبر فريشا.",checkout:"تأكيد عبر واتساب",selected:"مختارة",addBtn:"أضيفي للحجز",added:"تمت الإضافة ✓",total:"الإجمالي",from:"يبدأ من",hello:"مرحبًا Glam Street، أود حجز:",enquiry:"مرحبًا Glam Street، أود الاستفسار عن المواعيد.",meta:"أبراج بحيرات الجميرا · يوميًا 9:00–21:00 · ★ 4.9 فريشا"}
+ en:{skip:"Skip to services",nav1:"Treatments",nav2:"The Salon",nav3:"Services",nav4:"Reviews",nav5:"Visit",book:"Book",add:"Add to booking",shopKicker:"Price list · AED",shopTitle:"Choose your treatment, book in one tap",shopSub:"Published Fresha prices for Glam Street DMCC, JLT. Select one or more services and confirm instantly on WhatsApp — final price confirmed at booking.",revKicker:"Client reviews",revTitle:"Loved on Fresha",revRating:"4.9 / 5 from 109 Fresha reviews",revSource:"Read them on Fresha ↗",galKicker:"Inside the salon",galTitle:"Brick, bulbs & blow-dries",visitKicker:"Visit",visitTitle:"Shop B103, Lakeshore Tower, Cluster Y, JLT",visitText:"Open daily 9:00–21:00 in Jumeirah Lake Towers, Dubai. Walk in or reserve ahead on WhatsApp — hair, brows, nails, makeup and more under one roof.",visitBtn:"Book on WhatsApp",foot:"Prices in AED, confirmed at booking. Reviews via Fresha.",checkout:"Confirm on WhatsApp",selected:"selected",addBtn:"Add to booking",added:"Added ✓",total:"Total",from:"from",hello:"Hello Glam Street, I would like to book:",enquiry:"Hello Glam Street, I would like to ask about appointments.",meta:"JLT, Dubai · Daily 9:00–21:00 · ★ 4.9 Fresha",bookWa:"Book on WhatsApp",chooseDate:"Choose date & time",bkKicker:"Book an appointment",bkTitle:"Pick a preferred date & time",bkSub:"Choose your services above, then a preferred date and time. This is a request — the salon confirms availability on WhatsApp before your appointment is set.",bkStep1:"1 · Your services",bkStep2:"2 · Preferred date",bkStep3:"3 · Preferred time",bkStep4:"4 · Your name (optional)",bkNamePh:"Your name",bkNone:"No services selected yet.",bkPick:"Choose services",bkSummary:"Booking summary",bkConfirm:"Confirm on WhatsApp",bkHint:"Select a service, date and time to continue.",bkNote:"Preferred date & time only — not a guaranteed slot. The salon will confirm availability, or suggest the nearest alternative, on WhatsApp.",bkPrefDate:"Preferred date",bkPrefTime:"Preferred time",bkName:"Name",bkRemove:"Remove",bkToday:"Today",bkTomorrow:"Tomorrow",bkMsgNote:"Please confirm availability — thank you."},
+ ar:{skip:"تخطي إلى الخدمات",nav1:"العلاجات",nav2:"الصالون",nav3:"الخدمات",nav4:"التقييمات",nav5:"الزيارة",book:"احجزي",add:"أضيفي للحجز",shopKicker:"قائمة الأسعار · درهم",shopTitle:"اختاري علاجك واحجزي بضغطة",shopSub:"أسعار فريشا المعلنة لجلام ستريت، أبراج بحيرات الجميرا. اختاري خدمة أو أكثر وأكدي فورًا عبر واتساب، والسعر النهائي يؤكد عند الحجز.",revKicker:"تقييمات العميلات",revTitle:"محبوب على فريشا",revRating:"4.9 / 5 من 109 تقييمات على فريشا",revSource:"اقرئيها على فريشا ↗",galKicker:"داخل الصالون",galTitle:"طوب وإضاءة وسشوار",visitKicker:"الزيارة",visitTitle:"محل B103، برج ليك شور، كلاستر Y، أبراج بحيرات الجميرا",visitText:"مفتوح يوميًا 9:00–21:00 في أبراج بحيرات الجميرا، دبي. تعالي مباشرة أو احجزي مسبقًا عبر واتساب — شعر وحواجب وأظافر ومكياج تحت سقف واحد.",visitBtn:"احجزي عبر واتساب",foot:"الأسعار بالدرهم وتؤكد عند الحجز. التقييمات عبر فريشا.",checkout:"تأكيد عبر واتساب",selected:"مختارة",addBtn:"أضيفي للحجز",added:"تمت الإضافة ✓",total:"الإجمالي",from:"يبدأ من",hello:"مرحبًا Glam Street، أود حجز:",enquiry:"مرحبًا Glam Street، أود الاستفسار عن المواعيد.",meta:"أبراج بحيرات الجميرا · يوميًا 9:00–21:00 · ★ 4.9 فريشا",bookWa:"احجزي عبر واتساب",chooseDate:"اختاري التاريخ والوقت",bkKicker:"حجز موعد",bkTitle:"اختاري التاريخ والوقت المفضّلين",bkSub:"اختاري خدماتك أعلاه، ثم التاريخ والوقت المفضّلين. هذا طلب حجز، ويؤكّد الصالون التوفر عبر واتساب قبل تثبيت موعدك.",bkStep1:"1 · خدماتك",bkStep2:"2 · التاريخ المفضّل",bkStep3:"3 · الوقت المفضّل",bkStep4:"4 · اسمك (اختياري)",bkNamePh:"اسمك",bkNone:"لم تختاري أي خدمة بعد.",bkPick:"اختاري الخدمات",bkSummary:"ملخص الحجز",bkConfirm:"تأكيد عبر واتساب",bkHint:"اختاري خدمة وتاريخًا ووقتًا للمتابعة.",bkNote:"التاريخ والوقت مفضّلان فقط وليسا موعدًا مضمونًا. سيؤكّد الصالون التوفر أو يقترح أقرب بديل عبر واتساب.",bkPrefDate:"التاريخ المفضّل",bkPrefTime:"الوقت المفضّل",bkName:"الاسم",bkRemove:"إزالة",bkToday:"اليوم",bkTomorrow:"غدًا",bkMsgNote:"يرجى تأكيد التوفر، شكرًا لكم."}
 };
 let lang="en",activeIdx=0,qty=1,busy=false;
 const selected=new Map();
@@ -267,7 +334,7 @@ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(window.gsap&&window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
 (()=>{let pts=[];for(let i=0;i<64;i++){let r=i%2?43:51,a=Math.PI*i/32;pts.push((r*Math.cos(a)).toFixed(1)+","+(r*Math.sin(a)).toFixed(1));}$("stickerPoly").setAttribute("points",pts.join(" "));})();
 const orbPos=[[0,6,88],[-2,58,70],[84,78,76],[76,-2,60],[4,84,54],[-4,32,52]];
-const orbs=orbPos.map((p,i)=>{let d=document.createElement("div");d.className="orb";d.style.cssText=`left:${p[0]}%;top:${p[1]}%;width:${p[2]}px;height:${p[2]}px`;d.innerHTML=`<img alt="">`;$("stageArt").appendChild(d);return d;});
+const orbs=orbPos.map((p,i)=>{let d=document.createElement("div");d.className="orb";d.setAttribute("aria-hidden","true");d.style.cssText=`left:${p[0]}%;top:${p[1]}%;width:${p[2]}px;height:${p[2]}px`;d.innerHTML=`<img alt="">`;$("stageArt").appendChild(d);return d;});
 function grad(el,t){el.style.background=`radial-gradient(120% 120% at 8% 0%, ${t.c1} 0%, ${t.c2} 78%)`;}
 function splitTitle(t){
  const mk=(txt,cls)=>{let s=document.createElement("span");s.className="line "+cls;
@@ -283,11 +350,11 @@ function renderHero(idx){
  splitTitle(t);
  $("heroDesc").textContent=t.desc[lang];
  $("heroDesc").dir=lang==="ar"?"rtl":"ltr";
- $("heroImg").src=t.image;$("heroImg").alt=t.label.en+" — Glam Street salon, JLT Dubai";
+ $("heroImg").src=t.image;$("heroImg").alt=t.label[lang]+(lang==="ar"?" — جلام ستريت، أبراج بحيرات الجميرا":" — Glam Street salon, JLT Dubai");
  $("stickerText").innerHTML=t.sticker[lang].replace("\n","<br>");
  $("counter").textContent=`0${idx+1} / 04`;
  orbs.forEach((o,i)=>{o.querySelector("img").src=IMG[(idx+i+1)%IMG.length];});
- [...$("selector").children].forEach((b,i)=>{b.classList.toggle("active",i===idx);b.setAttribute("aria-selected",i===idx);});
+ [...$("selector").children].forEach((b,i)=>{b.classList.toggle("active",i===idx);b.setAttribute("aria-selected",i===idx);b.setAttribute("aria-label",SALON_DATA.treatments[i].label[lang]+" — "+SALON_DATA.treatments[i].priceLabel[lang]);});
  updatePrice();
 }
 function burst(){
@@ -332,6 +399,7 @@ SALON_DATA.treatments.forEach((t,i)=>{
 $("prevBtn").addEventListener("click",()=>changeTo(activeIdx-1));
 $("nextBtn").addEventListener("click",()=>changeTo(activeIdx+1));
 addEventListener("keydown",e=>{
+  if(e.target.closest("input,textarea,select,[contenteditable]")||scrollY>innerHeight*.8)return;
  if(e.key==="ArrowDown"||e.key==="ArrowRight")changeTo(activeIdx+1);
  if(e.key==="ArrowUp"||e.key==="ArrowLeft")changeTo(activeIdx-1);
 });
@@ -363,10 +431,10 @@ function flyToBag(fromEl,imgSrc,done){
   .to(img,{y:b.top-(a.top-10),scale:.3,rotation:540,duration:.42,ease:"power1.in"},.52);
 }
 $("heroAdd").addEventListener("click",e=>{
- const t=SALON_DATA.treatments[activeIdx],key="hero-"+t.id,prev=selected.get(key);
+ const t=SALON_DATA.treatments[activeIdx],key=SALON_DATA.services[activeIdx].id,prev=selected.get(key);
  flyToBag(e.currentTarget,t.image,()=>{
    selected.set(key,{name:t.label,price:t.price,from:!!t.from,qty:(prev?prev.qty:0)+qty});
-   qty=1;updatePrice();renderSummary();pop($("bagCount"));
+   qty=1;updatePrice();renderShop();renderSummary();pop($("bagCount"));
  });
 });
 function priceText(s){return (s.from?I18N[lang].from+" ":"")+(lang==="ar"?s.price+" د.إ":"AED "+s.price);}
@@ -375,7 +443,7 @@ function renderShop(){
  SALON_DATA.services.forEach(s=>{
   let card=document.createElement("article");card.className="card";
   let isSel=selected.has(s.id);
-  card.innerHTML=`<img src="${s.img}" alt="${s.name.en} — Glam Street JLT" loading="lazy">
+  card.innerHTML=`<img src="${s.img}" alt="${s.name[lang]} — Glam Street JLT" loading="lazy">
    <div class="card-body"><div class="card-meta"><span>${s.cat[lang]}</span><span>JLT</span></div>
    <h3>${s.name[lang]}</h3><p>${s.desc[lang]}</p>
    <div class="card-foot"><span class="price">${priceText(s)}</span>
@@ -397,23 +465,91 @@ function renderReviews(){
 }
 function renderGallery(){
  const alts=["Styling stations with bulb mirrors at Glam Street JLT","Wash area at Glam Street JLT","Makeup vanity at Glam Street JLT","Glam Street team with an award","Backwash chairs at Glam Street JLT"];
- $("galleryGrid").innerHTML=IMG.map((u,i)=>`<figure><img src="${u}" alt="${alts[i]}" loading="lazy"></figure>`).join("");
+ $("galleryGrid").innerHTML=IMG.map((u,i)=>`<figure><img src="${u}" alt="${alts[i]||'Glam Street salon, JLT Dubai'}" loading="lazy"></figure>`).join("");
 }
 function waLink(msg){return "https://wa.me/"+SALON_DATA.whatsappNumber+"?text="+encodeURIComponent(msg);}
 function renderSummary(){
  let count=0,total=0,anyFrom=false;
  selected.forEach(v=>{count+=v.qty;total+=v.price*v.qty;if(v.from)anyFrom=true;});
  $("bagCount").textContent=count;
- $("checkout").classList.toggle("show",count>0);
+ $("checkout").classList.toggle("show",count>0);$("checkout").hidden=count===0;
  $("summaryCount").textContent=count+" "+I18N[lang].selected;
  $("summaryTotal").textContent=I18N[lang].total+": "+(anyFrom?I18N[lang].from+" ":"")+(lang==="ar"?total+" د.إ":"AED "+total);
  let lines=[I18N[lang].hello];
  selected.forEach(v=>lines.push("• "+v.name[lang]+" ×"+v.qty+" — "+(v.from?I18N[lang].from+" ":"")+(lang==="ar"?v.price*v.qty+" د.إ":"AED "+v.price*v.qty)));
  lines.push(I18N[lang].total+": "+(anyFrom?I18N[lang].from+" ":"")+(lang==="ar"?total+" د.إ":"AED "+total));
- $("checkoutWa").href=waLink(lines.join("\n"));
- $("navBook").href=count?waLink(lines.join("\n")):waLink(I18N[lang].enquiry);
  $("visitWa").href=waLink(I18N[lang].enquiry);
+ updateBooking();
 }
+
+/* BOOKING: preferred date/time request, salon confirms on WhatsApp */
+let bkDate=null,bkTime=null;
+const BK_TIMES=["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00"];
+function bkDubaiToday(){let d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Dubai"}));d.setHours(12,0,0,0);return d;}
+function bkISO(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function bkFmtDate(iso,opts){let p=iso.split("-").map(Number);return new Intl.DateTimeFormat(lang==="ar"?"ar-AE":"en-GB",opts||{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(p[0],p[1]-1,p[2],12));}
+function bkFmtTime(t){let p=t.split(":").map(Number),d=new Date();d.setHours(p[0],p[1],0,0);return new Intl.DateTimeFormat(lang==="ar"?"ar-AE":"en-GB",{hour:"numeric",minute:"2-digit"}).format(d);}
+function bkMoney(v,from){let dm=I18N[lang].dmPrice||(lang==="ar"?"السعر عبر الرسائل":"price by DM");if(v===null)return dm;return (from?I18N[lang].from+" ":"")+(lang==="ar"?v+" د.إ":"AED "+v);}
+function updateBooking(){
+ let list=$("bkServices");if(!list)return;
+ let entries=[...selected.entries()];
+ list.innerHTML="";
+ if(!entries.length){list.innerHTML=`<div class="bk-empty">${I18N[lang].bkNone} <a href="#shop">${I18N[lang].bkPick}</a></div>`;}
+ entries.forEach(([key,it])=>{
+  let row=document.createElement("div");row.className="bk-row";
+  let nm=document.createElement("span");nm.textContent=it.name[lang]+(it.qty>1?" ×"+it.qty:"");
+  let pr=document.createElement("span");pr.className="bk-price";pr.textContent=bkMoney(it.price===null?null:it.price*it.qty,it.from);
+  let rm=document.createElement("button");rm.type="button";rm.className="bk-remove";rm.textContent="×";
+  rm.setAttribute("aria-label",I18N[lang].bkRemove+" "+it.name[lang]);
+  rm.addEventListener("click",()=>{selected.delete(key);renderShop();renderSummary();});
+  row.append(nm,pr,rm);list.appendChild(row);
+ });
+ let dates=$("bkDates");dates.innerHTML="";let today=bkDubaiToday();
+ for(let i=0;i<30;i++){let d=new Date(today);d.setDate(d.getDate()+i);let iso=bkISO(d);
+  let b=document.createElement("button");b.type="button";b.className="bk-date"+(bkDate===iso?" sel":"");
+  b.setAttribute("aria-pressed",bkDate===iso);b.setAttribute("aria-label",bkFmtDate(iso));
+  let tag=i===0?I18N[lang].bkToday:i===1?I18N[lang].bkTomorrow:bkFmtDate(iso,{weekday:"short"});
+  b.innerHTML=`<small></small><b></b><span></span>`;
+  b.children[0].textContent=tag;b.children[1].textContent=d.getDate();b.children[2].textContent=bkFmtDate(iso,{month:"short"});
+  b.addEventListener("click",()=>{bkDate=iso;updateBooking();});dates.appendChild(b);}
+ let times=$("bkTimes");times.innerHTML="";
+ BK_TIMES.forEach(t=>{let b=document.createElement("button");b.type="button";b.className="bk-time"+(bkTime===t?" sel":"");
+  b.setAttribute("aria-pressed",bkTime===t);b.textContent=bkFmtTime(t);
+  b.addEventListener("click",()=>{bkTime=t;updateBooking();});times.appendChild(b);});
+ let total=0,hasFrom=false,hasDm=false,sum=$("bkSumLines");sum.innerHTML="";
+ if(!entries.length){sum.innerHTML=`<div class="bk-sum-line"><span>${I18N[lang].bkNone}</span></div>`;}
+ entries.forEach(([,it])=>{if(it.price===null)hasDm=true;else{total+=it.price*it.qty;if(it.from)hasFrom=true;}
+  let r=document.createElement("div");r.className="bk-sum-line";
+  let a=document.createElement("span");a.textContent=it.name[lang]+(it.qty>1?" ×"+it.qty:"");
+  let c=document.createElement("span");c.textContent=bkMoney(it.price===null?null:it.price*it.qty,it.from);
+  r.append(a,c);sum.appendChild(r);});
+ if(entries.length){let r=document.createElement("div");r.className="bk-sum-line bk-sum-total";
+  r.innerHTML=`<span>${I18N[lang].total}</span><span></span>`;
+  r.children[1].textContent=bkMoney(total,hasFrom)+(hasDm?" + "+bkMoney(null):"");sum.appendChild(r);}
+ let when=[];
+ if(bkDate)when.push(I18N[lang].bkPrefDate+": "+bkFmtDate(bkDate));
+ if(bkTime)when.push(I18N[lang].bkPrefTime+": "+bkFmtTime(bkTime));
+ $("bkWhen").textContent=when.join(" · ");
+ $("bkName").placeholder=I18N[lang].bkNamePh;
+ let count=entries.reduce((n,[,it])=>n+it.qty,0);
+ $("navBook").setAttribute("aria-label",I18N[lang].bookWa+" ("+count+" "+I18N[lang].selected+")");
+ $("bagCount").setAttribute("aria-label",count+" "+I18N[lang].selected);
+ let ready=entries.length>0&&bkDate&&bkTime,btn=$("bkConfirm");
+ btn.classList.toggle("disabled",!ready);btn.setAttribute("aria-disabled",!ready);
+ $("bkHint").style.display=ready?"none":"";
+ if(ready){
+  let lines=[I18N[lang].hello];
+  entries.forEach(([,it])=>lines.push("• "+it.name[lang]+" ×"+it.qty+" — "+bkMoney(it.price===null?null:it.price*it.qty,it.from)));
+  lines.push(I18N[lang].total+": "+bkMoney(total,hasFrom)+(hasDm?" + "+bkMoney(null):""));
+  lines.push(I18N[lang].bkPrefDate+": "+bkFmtDate(bkDate));
+  lines.push(I18N[lang].bkPrefTime+": "+bkFmtTime(bkTime));
+  let nm=$("bkName").value.trim();if(nm)lines.push(I18N[lang].bkName+": "+nm);
+  lines.push(I18N[lang].bkMsgNote);
+  btn.href="https://wa.me/"+SALON_DATA.whatsappNumber+"?text="+encodeURIComponent(lines.join("\n"));
+ }else btn.removeAttribute("href");
+}
+$("bkName").addEventListener("input",updateBooking);
+
 /* story scroll */
 let storyIdx=-1;
 function setChapter(i){
@@ -443,7 +579,7 @@ function applyLang(){
  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=I18N[lang][el.dataset.i18n];});
  $("langToggle").textContent=lang==="ar"?"English":"العربية";
  $("salonMeta").textContent=I18N[lang].meta;
- storyIdx=-1;renderHero(activeIdx);renderShop();renderReviews();renderSummary();onScroll();
+ storyIdx=-1;renderGallery();renderHero(activeIdx);renderShop();renderReviews();renderSummary();onScroll();
 }
 $("langToggle").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";applyLang();});
 $("year").textContent=new Date().getFullYear();
